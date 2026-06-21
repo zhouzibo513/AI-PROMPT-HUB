@@ -1,0 +1,158 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: AI-PromptHub
+
+  # ---------- 数据库 ----------
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/prompthub?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:485006500}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      connection-timeout: 30000
+
+  # ---------- JPA ----------
+  jpa:
+    hibernate:
+      # 用 init.sql 建表，这里设为 validate 校验实体-表映射一致性
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # ---------- DevTools ----------
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+  # ---------- Redis ----------
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      password: ${REDIS_PASSWORD:485006500}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 4
+          max-wait: 3000ms
+
+  # ---------- RabbitMQ ----------
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5673}
+    username: ${RABBITMQ_USERNAME:root}
+    password: ${RABBITMQ_PASSWORD:485006500}
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 10
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 3000ms
+
+# ============================================
+# JWT 配置
+# ============================================
+jwt:
+  # 密钥（生产环境使用环境变量 JWT_SECRET 注入）
+  secret: ${JWT_SECRET:UHJvbXB0SHViLVNlY3JldEtleS1Gb3ItSldULVNpZ25pbmctMjAyNQ==}
+  expiration: ${JWT_EXPIRATION:86400000}                    # Token 过期时间(ms)，默认 24 小时
+  header: Authorization                   # 请求头字段名
+  prefix: Bearer                          # Token 前缀
+
+# ============================================
+# CORS 跨域配置
+# ============================================
+cors:
+  allowed-origins:
+    - http://localhost:5173                # Vue/Vite 默认开发端口
+    - http://localhost:3000
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - PATCH
+  allowed-headers:
+    - Authorization
+    - Content-Type
+  max-age: 3600                            # 预检请求缓存时间(秒)
+
+# ============================================
+# SpringDoc / Swagger UI
+# ============================================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  packages-to-scan: com.nuaa.ai_prompthub.controller
+
+# ============================================
+# 日志
+# ============================================
+logging:
+  level:
+    root: INFO
+    com.nuaa.ai_prompthub: DEBUG               # 项目包路径 debug 级别
+    org.hibernate.SQL: DEBUG                 # 打印 SQL
+    org.hibernate.type.descriptor.sql: TRACE # 打印 SQL 参数值
+  file:
+    path: ./logs
+    name: ${logging.file.path}/prompthub.log
+
+
+# ============================================
+# Actuator 端点（按需开启）
+# ============================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# 阿里云OSS配置
+aliyun:
+  oss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-shanghai.aliyuncs.com}  # OSS访问域名
+    access-key-id: ${OSS_ACCESS_KEY_ID:your-access-key-id}        # AccessKey ID
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:your-access-key-secret} # AccessKey Secret
+    bucket-name: ${OSS_BUCKET:zzb-prompthub}            # Bucket名称
+    url-prefix: ${OSS_URL_PREFIX:https://zzb-prompthub.oss-cn-shanghai.aliyuncs.com/}  # 文件访问URL前缀
+
+# ============================================
+# AI 服务商配置（适配器模式 —— 通过 provider 切换服务商）
+# ============================================
+ai:
+  # 当前使用的 AI 服务商：deepseek | mimo | qwen（默认 deepseek）
+  provider: ${AI_PROVIDER:deepseek}
+
+  # ---------- DeepSeek ----------
+  deepseek:
+    api-url: ${DEEPSEEK_API_URL:https://api.deepseek.com/v1/chat/completions}
+    api-key: ${DEEPSEEK_API_KEY:your-deepseek-api-key}
+    model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+
+  # ---------- Mimo ----------
+  mimo:
+    api-url: ${MIMO_API_URL:https://api.xiaomimimo.com/v1/chat/completions}
+    api-key: ${MIMO_API_KEY:your-mimo-api-key}
+    model: ${MIMO_MODEL:mimo-v2.5-pro}

@@ -1,10 +1,78 @@
+### ========================================
+### AI PromptHub .gitignore
+### 策略：仅保留项目构建与运行必要文件
+### ========================================
+
+### ---------- AI 工具配置 ----------
+.claude/
+.qoder/
+.github/
+skills/
+
+### ---------- Markdown 文档 ----------
+README.md
+README_AI.md
+claude.md
+wiki.md
 HELP.md
+设计模式说明文档.md
+docs/design-patterns.md
+docs/state-pattern-design.md
+frontend/README.md
+skills/answer.md
+skills/authentication-skill.md
+skills/controller-swagger-spec.md
+skills/java-coding-standards.md
+
+### ---------- 截图与图片 ----------
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+
+### ---------- IDE 配置 ----------
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+
+### ---------- 构建产物 ----------
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+### ---------- 日志 ----------
+logs/
+*.log
+*.gz
+
+### ---------- 前端构建/依赖 ----------
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env.local
+frontend/.env.*.local
+
+### ---------- 操作系统临时文件 ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*.swp
+*~
+
+### ---------- 通用临时文件 ----------
+*.bak
+*.tmp
+*.cache
+.npm
+.eslintcache
+*.tsbuildinfo
+
+### ---------- 其他 IDE 工具 ----------
 .apt_generated
 .classpath
 .factorypath
@@ -12,28 +80,7 @@ target/
 .settings
 .springBeans
 .sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-### ai skills ###
-skills/
-claude.md
-.github
-README_AI.md
